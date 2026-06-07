@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Apex Studio — Car Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body class="screen-select">
+  <canvas id="scene"></canvas>
+
+  <!-- Loading -->
+  <div id="loader">
+    <div class="spinner"></div>
+    <p>Warming up the studio…</p>
+  </div>
+
+  <!-- ============ SCREEN 1: CHOOSE A CAR ============ -->
+  <section id="select" class="screen">
+    <div class="select-head">
+      <span class="logo">◢◤</span>
+      <h1>APEX <span>STUDIO</span></h1>
+      <p>Choose your car</p>
+    </div>
+    <div id="carCards" class="car-cards"></div>
+  </section>
+
+  <!-- ============ SCREEN 2: DESIGN STUDIO ============ -->
+  <div id="studio" class="screen">
+    <header class="topbar">
+      <button id="changeCar" class="ghost-btn">← Change car</button>
+      <button id="autorotate" class="ghost-btn" title="Toggle auto-rotate">⟳ Auto-spin</button>
+    </header>
+
+    <aside class="panel">
+      <section>
+        <h2>Paint</h2>
+        <div id="swatches" class="swatches"></div>
+        <label class="custom-color">
+          <span>Custom</span>
+          <input type="color" id="colorPicker" value="#d92626" />
+        </label>
+      </section>
+      <section>
+        <h2>Finish</h2>
+        <div id="finishes" class="pills"></div>
+      </section>
+      <section>
+        <h2>Wheels</h2>
+        <div id="rims" class="swatches small"></div>
+      </section>
+      <section>
+        <h2>Backdrop</h2>
+        <div id="backdrops" class="pills"></div>
+      </section>
+    </aside>
+
+    <footer class="toolbar">
+      <button id="resetView" class="tool">⤢ Reset view</button>
+      <button id="screenshot" class="tool">⬇ Save image</button>
+      <button id="testDrive" class="tool primary">🏁 Test drive →</button>
+    </footer>
+  </div>
+
+  <!-- ============ SCREEN 3: TEST DRIVE ============ -->
+  <div id="drive" class="screen">
+    <button id="exitDrive" class="ghost-btn drive-back">← Back to studio</button>
+
+    <div class="hud">
+      <div class="speedo"><span id="speedVal">0</span><small>km/h</small></div>
+    </div>
+
+    <div class="drive-hint">
+      <strong>Drive:</strong> W / ↑ accelerate · S / ↓ brake-reverse · A D / ← → steer · Space handbrake
+    </div>
+
+    <!-- touch controls -->
+    <div class="touch-pad">
+      <button class="tbtn steer" data-key="left">◀</button>
+      <div class="touch-col">
+        <button class="tbtn" data-key="up">▲</button>
+        <button class="tbtn" data-key="down">▼</button>
+      </div>
+      <button class="tbtn steer" data-key="right">▶</button>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
